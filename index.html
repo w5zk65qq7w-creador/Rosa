@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Rosas para mi Diosa ✨</title>
+    <style>
+        :root {
+            --gold: #ffd700;
+            --rapunzel-purple: #4b2c5e;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #1a0f2e, #4b2c5e);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        /* Linternas de Rapunzel */
+        .lantern {
+            position: absolute;
+            width: 25px;
+            height: 35px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 4px;
+            box-shadow: 0 0 20px #ffd700;
+            animation: float 15s infinite linear;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        #ui-layer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        #counter {
+            font-size: 2rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+            margin-top: 20px;
+        }
+
+        #flower-message {
+            font-style: italic;
+            height: 30px;
+            margin: 10px;
+            color: #ffb7c5;
+        }
+
+        /* El Ramo */
+        #bouquet-container {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin-top: 20px;
+            z-index: 5;
+        }
+
+        .flower-in-bouquet {
+            position: absolute;
+            font-size: 30px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+        }
+
+        #click-zone {
+            position: fixed;
+            bottom: 30px;
+            z-index: 20;
+            pointer-events: auto;
+        }
+
+        .btn-magic {
+            background: var(--gold);
+            color: #4b2c5e;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,215,0,0.4);
+        }
+
+        /* Pantalla Final */
+        #final-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .final-card {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            border: 5px solid var(--gold);
+            max-width: 400px;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
